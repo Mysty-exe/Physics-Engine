@@ -88,17 +88,17 @@ Vector3 Vector3::operator-(const Vector3 &rhs) const
     return Vector3(this->x - rhs.x, this->y - rhs.y, this->z - rhs.z);
 }
 
-Vector3 Vector3::operator*(double rhs) const
+Vector3 Vector3::operator*(double scalar) const
 {
-    return Vector3(this->x * rhs, this->y * rhs, this->z * rhs);
+    return Vector3(this->x * scalar, this->y * scalar, this->z * scalar);
 }
 
-Vector3 Vector3::operator/(double rhs) const
+Vector3 Vector3::operator/(double scalar) const
 {
-    if (rhs == 0)
+    if (scalar == 0)
         throw std::runtime_error("Division by zero error");
 
-    return Vector3(this->x / rhs, this->y / rhs, this->z / rhs);
+    return Vector3(this->x / scalar, this->y / scalar, this->z / scalar);
 }
 
 Vector3 &Vector3::operator+=(const Vector3 &rhs)
@@ -119,23 +119,23 @@ Vector3 &Vector3::operator-=(const Vector3 &rhs)
     return *this;
 }
 
-Vector3 &Vector3::operator*=(double rhs)
+Vector3 &Vector3::operator*=(double scalar)
 {
-    x *= rhs;
-    y *= rhs;
-    z *= rhs;
+    x *= scalar;
+    y *= scalar;
+    z *= scalar;
 
     return *this;
 }
 
-Vector3 &Vector3::operator/=(double rhs)
+Vector3 &Vector3::operator/=(double scalar)
 {
-    if (rhs == 0)
+    if (scalar == 0)
         throw std::runtime_error("Division by zero error");
 
-    x /= rhs;
-    y /= rhs;
-    z /= rhs;
+    x /= scalar;
+    y /= scalar;
+    z /= scalar;
 
     return *this;
 }

@@ -97,17 +97,17 @@ Vector4 Vector4::operator-(const Vector4 &rhs) const
     return Vector4(this->x - rhs.x, this->y - rhs.y, this->z - rhs.z, this->w - rhs.w);
 }
 
-Vector4 Vector4::operator*(double rhs) const
+Vector4 Vector4::operator*(double scalar) const
 {
-    return Vector4(this->x * rhs, this->y * rhs, this->z * rhs, this->w * rhs);
+    return Vector4(this->x * scalar, this->y * scalar, this->z * scalar, this->w * scalar);
 }
 
-Vector4 Vector4::operator/(double rhs) const
+Vector4 Vector4::operator/(double scalar) const
 {
-    if (rhs == 0)
+    if (scalar == 0)
         throw std::runtime_error("Division by zero error");
 
-    return Vector4(this->x / rhs, this->y / rhs, this->z / rhs, this->w / rhs);
+    return Vector4(this->x / scalar, this->y / scalar, this->z / scalar, this->w / scalar);
 }
 
 Vector4 &Vector4::operator+=(const Vector4 &rhs)
@@ -130,25 +130,25 @@ Vector4 &Vector4::operator-=(const Vector4 &rhs)
     return *this;
 }
 
-Vector4 &Vector4::operator*=(double rhs)
+Vector4 &Vector4::operator*=(double scalar)
 {
-    x *= rhs;
-    y *= rhs;
-    z *= rhs;
-    w *= rhs;
+    x *= scalar;
+    y *= scalar;
+    z *= scalar;
+    w *= scalar;
 
     return *this;
 }
 
-Vector4 &Vector4::operator/=(double rhs)
+Vector4 &Vector4::operator/=(double scalar)
 {
-    if (rhs == 0)
+    if (scalar == 0)
         throw std::runtime_error("Division by zero error");
 
-    x /= rhs;
-    y /= rhs;
-    z /= rhs;
-    w /= rhs;
+    x /= scalar;
+    y /= scalar;
+    z /= scalar;
+    w /= scalar;
 
     return *this;
 }

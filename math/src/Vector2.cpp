@@ -65,17 +65,17 @@ Vector2 Vector2::operator-(const Vector2 &rhs) const
     return Vector2(this->x - rhs.x, this->y - rhs.y);
 }
 
-Vector2 Vector2::operator*(double rhs) const
+Vector2 Vector2::operator*(double scalar) const
 {
-    return Vector2(this->x * rhs, this->y * rhs);
+    return Vector2(this->x * scalar, this->y * scalar);
 }
 
-Vector2 Vector2::operator/(double rhs) const
+Vector2 Vector2::operator/(double scalar) const
 {
-    if (rhs == 0)
+    if (scalar == 0)
         throw std::runtime_error("Division by zero error");
 
-    return Vector2(this->x / rhs, this->y / rhs);
+    return Vector2(this->x / scalar, this->y / scalar);
 }
 
 Vector2 &Vector2::operator+=(const Vector2 &rhs)
@@ -94,21 +94,21 @@ Vector2 &Vector2::operator-=(const Vector2 &rhs)
     return *this;
 }
 
-Vector2 &Vector2::operator*=(double rhs)
+Vector2 &Vector2::operator*=(double scalar)
 {
-    x *= rhs;
-    y *= rhs;
+    x *= scalar;
+    y *= scalar;
 
     return *this;
 }
 
-Vector2 &Vector2::operator/=(double rhs)
+Vector2 &Vector2::operator/=(double scalar)
 {
-    if (rhs == 0)
+    if (scalar == 0)
         throw std::runtime_error("Division by zero error");
 
-    x /= rhs;
-    y /= rhs;
+    x /= scalar;
+    y /= scalar;
 
     return *this;
 }

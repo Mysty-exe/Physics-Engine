@@ -27,13 +27,13 @@ public:
     double operator[](int index) const;
     Vector4 operator+(const Vector4 &rhs) const;
     Vector4 operator-(const Vector4 &rhs) const;
-    Vector4 operator*(double rhs) const;
-    Vector4 operator/(double rhs) const;
+    Vector4 operator*(double scalar) const;
+    Vector4 operator/(double scalar) const;
 
     Vector4 &operator+=(const Vector4 &rhs);
     Vector4 &operator-=(const Vector4 &rhs);
-    Vector4 &operator*=(double rhs);
-    Vector4 &operator/=(double rhs);
+    Vector4 &operator*=(double scalar);
+    Vector4 &operator/=(double scalar);
     bool operator==(const Vector4 &rhs) const;
     bool operator!=(const Vector4 &rhs) const;
 

@@ -22,13 +22,13 @@ public:
 
     Vector2 operator+(const Vector2 &rhs) const;
     Vector2 operator-(const Vector2 &rhs) const;
-    Vector2 operator*(double rhs) const;
-    Vector2 operator/(double rhs) const;
+    Vector2 operator*(double scalar) const;
+    Vector2 operator/(double scalar) const;
 
     Vector2 &operator+=(const Vector2 &rhs);
     Vector2 &operator-=(const Vector2 &rhs);
-    Vector2 &operator*=(double rhs);
-    Vector2 &operator/=(double rhs);
+    Vector2 &operator*=(double scalar);
+    Vector2 &operator/=(double scalar);
     bool operator==(const Vector2 &rhs) const;
     bool operator!=(const Vector2 &rhs) const;
 

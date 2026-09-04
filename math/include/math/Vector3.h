@@ -25,13 +25,13 @@ public:
     double operator[](int index) const;
     Vector3 operator+(const Vector3 &rhs) const;
     Vector3 operator-(const Vector3 &rhs) const;
-    Vector3 operator*(double rhs) const;
-    Vector3 operator/(double rhs) const;
+    Vector3 operator*(double scalar) const;
+    Vector3 operator/(double scalar) const;
 
     Vector3 &operator+=(const Vector3 &rhs);
     Vector3 &operator-=(const Vector3 &rhs);
-    Vector3 &operator*=(double rhs);
-    Vector3 &operator/=(double rhs);
+    Vector3 &operator*=(double scalar);
+    Vector3 &operator/=(double scalar);
     bool operator==(const Vector3 &rhs) const;
     bool operator!=(const Vector3 &rhs) const;
 
