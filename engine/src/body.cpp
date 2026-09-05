@@ -65,14 +65,34 @@ Vector3 Body::getPreviousAcceleration() const
     return previousAcceleration;
 }
 
+double Body::getKineticEnergy() const
+{
+    return 0.5 * mass * velocity.getMagnitudeSqrd();
+}
+
+double Body::getPotentialEnergy() const
+{
+    return 0;
+}
+
 void Body::setPosition(const Vector3 &pos)
 {
     position = pos;
 }
 
+void Body::addPosition(const Vector3 &pos)
+{
+    position += pos;
+}
+
 void Body::setVelocity(const Vector3 &vel)
 {
     velocity = vel;
+}
+
+void Body::addVelocity(const Vector3 &vel)
+{
+    velocity += vel;
 }
 
 void Body::setMass(double mass)

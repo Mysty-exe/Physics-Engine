@@ -1,10 +1,13 @@
 add_library(engine STATIC
+    src/simulation.cpp
     src/body.cpp
-    src/integrator.cpp
+    src/transform.cpp
     src/integrators/explicit_euler.cpp
     src/integrators/symplectic_euler.cpp
     src/integrators/velocity_verlet.cpp
     src/integrators/rk4.cpp
+    src/force_generators/drag_force.cpp
+    src/force_generators/gravity_force.cpp
 )
 
 target_include_directories(engine PUBLIC include)

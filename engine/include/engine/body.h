@@ -1,8 +1,5 @@
+#pragma once
 #include <math/Vector3.h>
-
-struct Transform
-{
-};
 
 class Body
 {
@@ -23,9 +20,13 @@ public:
     double getInverseMass() const;
     Vector3 getForceAccumulation() const;
     Vector3 getPreviousAcceleration() const;
+    double getKineticEnergy() const;
+    double getPotentialEnergy() const;
 
     void setPosition(const Vector3 &pos);
+    void addPosition(const Vector3 &pos);
     void setVelocity(const Vector3 &vel);
+    void addVelocity(const Vector3 &vel);
     void setMass(double mass);
     void setPreviousAcceleration(const Vector3 &acc);
 
