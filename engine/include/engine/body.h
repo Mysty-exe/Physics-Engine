@@ -21,7 +21,6 @@ public:
     Vector3 getForceAccumulation() const;
     Vector3 getPreviousAcceleration() const;
     double getKineticEnergy() const;
-    double getPotentialEnergy() const;
 
     void setPosition(const Vector3 &pos);
     void addPosition(const Vector3 &pos);

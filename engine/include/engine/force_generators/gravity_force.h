@@ -7,19 +7,19 @@
 class GravityForce : public ForceGenerator
 {
 private:
-    double G;
+    static double G;
 
 public:
-    GravityForce();
+    static double getG();
     void apply(std::vector<Body> &bodies) override;
 };
 
 class UniformGravityForce : public ForceGenerator
 {
 private:
-    double acceleration;
+    static double acceleration;
 
 public:
-    UniformGravityForce();
+    static double getAcceleration();
     void apply(std::vector<Body> &bodies) override;
 };

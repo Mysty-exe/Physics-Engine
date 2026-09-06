@@ -1,8 +1,10 @@
 #include <engine/force_generators/gravity_force.h>
 
-GravityForce::GravityForce() : ForceGenerator()
+double GravityForce::G = 6.674 * pow(10, -11);
+
+double GravityForce::getG()
 {
-    G = 6.674 * pow(10, -11);
+    return G;
 }
 
 void GravityForce::apply(std::vector<Body> &bodies)
@@ -19,9 +21,11 @@ void GravityForce::apply(std::vector<Body> &bodies)
     }
 }
 
-UniformGravityForce::UniformGravityForce() : ForceGenerator()
+double UniformGravityForce::acceleration = 9.81;
+
+double UniformGravityForce::getAcceleration()
 {
-    acceleration = 9.81;
+    return acceleration;
 }
 
 void UniformGravityForce::apply(std::vector<Body> &bodies)

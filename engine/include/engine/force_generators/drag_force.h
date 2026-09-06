@@ -7,6 +7,9 @@
 class DragForce : public ForceGenerator
 {
 private:
+    double dragConstant;
+
 public:
+    DragForce(double dragConstant);
     void apply(std::vector<Body> &bodies) override;
 };
