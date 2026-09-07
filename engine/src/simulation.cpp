@@ -1,5 +1,10 @@
 #include <engine/simulation.h>
 
+Simulation::Simulation()
+{
+    started = false;
+}
+
 void Simulation::setIntegrator(IntegratorType integrator)
 {
     if (integrator == IntegratorType::Explicit)
@@ -9,17 +14,28 @@ void Simulation::setIntegrator(IntegratorType integrator)
     if (integrator == IntegratorType::Velocity)
         this->integrator = std::make_unique<VelocityVerlet>();
     if (integrator == IntegratorType::RK4)
-        this->integrator = std::make_unique<RungeKetta4>();
+        this->integrator = std::make_unique<RungeKutta4>();
 }
 
-void Simulation::addBody(Body &b)
+void Simulation::addBody(Body b)
 {
     bodies.push_back(b);
+}
+
+void Simulation::clearBodies()
+{
+    bodies.clear();
+    started = false;
 }
 
 void Simulation::addForce(std::shared_ptr<ForceGenerator> f)
 {
     forces.push_back(std::move(f));
+}
+
+void Simulation::clearForces()
+{
+    forces.clear();
 }
 
 void Simulation::step(double dt)
@@ -31,6 +47,14 @@ void Simulation::step(double dt)
     {
         return computeAccelerations(bodies);
     };
+
+    if (!started)
+    {
+        std::vector<Vector3> accelerations = func(bodies);
+        for (int i = 0; i < bodies.size(); i++)
+            bodies[i].setPreviousAcceleration(accelerations[i]);
+        started = true;
+    }
 
     integrator->advance(bodies, dt, func);
 }
@@ -93,4 +117,10 @@ std::vector<Body> Simulation::getBodies() const
 Body Simulation::getBody(int index) const
 {
     return bodies[index];
+}
+
+void Simulation::resetSimulation()
+{
+    clearBodies();
+    clearForces();
 }

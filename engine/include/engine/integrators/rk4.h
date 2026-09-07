@@ -1,7 +1,7 @@
 #pragma once
 #include <engine/integrator.h>
 
-class RungeKetta4 : public Integrator
+class RungeKutta4 : public Integrator
 {
 public:
     void advance(std::vector<Body> &bodies, double dt, std::function<std::vector<Vector3>(const std::vector<Body> &)> derivativeFunc) override;

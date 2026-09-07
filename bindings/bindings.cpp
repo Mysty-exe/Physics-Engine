@@ -72,17 +72,19 @@ PYBIND11_MODULE(physics_engine, m, py::mod_gil_not_used())
         .def("applyForce", &Body::applyForce)
         .def("clearForces", &Body::clearForces);
 
-    py::class_<ForceGenerator>(m, "ForceGenerator");
+    py::class_<ForceGenerator, std::shared_ptr<ForceGenerator>>(m, "ForceGenerator");
 
-    py::class_<GravityForce, ForceGenerator>(m, "GravityForce")
+    py::class_<GravityForce, ForceGenerator, std::shared_ptr<GravityForce>>(m, "GravityForce")
         .def(py::init<>())
+        .def_static("getG", &GravityForce::getG)
         .def("apply", &GravityForce::apply);
 
-    py::class_<UniformGravityForce, ForceGenerator>(m, "UniformGravityForce")
+    py::class_<UniformGravityForce, ForceGenerator, std::shared_ptr<UniformGravityForce>>(m, "UniformGravityForce")
         .def(py::init<>())
+        .def_static("getAcceleration", &UniformGravityForce::getAcceleration)
         .def("apply", &UniformGravityForce::apply);
 
-    py::class_<DragForce, ForceGenerator>(m, "DragForce")
+    py::class_<DragForce, ForceGenerator, std::shared_ptr<DragForce>>(m, "DragForce")
         .def(py::init<double>())
         .def("apply", &DragForce::apply);
 
@@ -97,11 +99,14 @@ PYBIND11_MODULE(physics_engine, m, py::mod_gil_not_used())
         .def(py::init<>())
         .def("setIntegrator", &Simulation::setIntegrator)
         .def("addBody", &Simulation::addBody)
+        .def("clearBodies", &Simulation::clearBodies)
         .def("addForce", &Simulation::addForce)
+        .def("clearForces", &Simulation::clearForces)
         .def("step", &Simulation::step)
         .def("computeKineticEnergy", &Simulation::computeKineticEnergy)
         .def("computePotentialEnergy", &Simulation::computePotentialEnergy)
         .def("computeTotalEnergy", &Simulation::computeTotalEnergy)
         .def("getBodies", &Simulation::getBodies)
-        .def("getBody", &Simulation::getBody);
+        .def("getBody", &Simulation::getBody)
+        .def("resetSimulation", &Simulation::resetSimulation);
 }

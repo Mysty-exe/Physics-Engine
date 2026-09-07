@@ -23,11 +23,15 @@ private:
     std::vector<Body> bodies;
     std::vector<std::shared_ptr<ForceGenerator>> forces;
     std::unique_ptr<Integrator> integrator;
+    bool started;
 
 public:
+    Simulation();
     void setIntegrator(IntegratorType integrator);
-    void addBody(Body &b);
+    void addBody(Body b);
+    void clearBodies();
     void addForce(std::shared_ptr<ForceGenerator> f);
+    void clearForces();
     void step(double dt);
 
     double computeKineticEnergy();
@@ -38,4 +42,6 @@ public:
 
     std::vector<Body> getBodies() const;
     Body getBody(int index) const;
+
+    void resetSimulation();
 };

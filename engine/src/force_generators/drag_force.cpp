@@ -2,7 +2,7 @@
 
 DragForce::DragForce(double dragConstant)
 {
-    this->dragConstant = 10;
+    this->dragConstant = dragConstant;
 }
 
 void DragForce::apply(std::vector<Body> &bodies)
