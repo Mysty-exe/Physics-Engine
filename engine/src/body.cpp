@@ -70,6 +70,11 @@ double Body::getKineticEnergy() const
     return 0.5 * mass * velocity.getMagnitudeSqrd();
 }
 
+double Body::getDistance(const Body &b) const
+{
+    return getPosition().distanceFrom(b.getPosition());
+}
+
 void Body::setPosition(const Vector3 &pos)
 {
     position = pos;

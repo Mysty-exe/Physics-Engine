@@ -7,6 +7,7 @@
 #include <engine/force_generator.h>
 #include <engine/force_generators/gravity_force.h>
 #include <engine/force_generators/drag_Force.h>
+#include <engine/force_generators/spring_force.h>
 #include <engine/simulation.h>
 #include <engine/body.h>
 
@@ -63,6 +64,7 @@ PYBIND11_MODULE(physics_engine, m, py::mod_gil_not_used())
         .def("getForceAccumulation", &Body::getForceAccumulation)
         .def("getPreviousAcceleration", &Body::getPreviousAcceleration)
         .def("getKineticEnergy", &Body::getKineticEnergy)
+        .def("getDistance", &Body::getDistance)
         .def("setPosition", &Body::setPosition)
         .def("setVelocity", &Body::setVelocity)
         .def("setMass", &Body::setMass)
@@ -87,6 +89,10 @@ PYBIND11_MODULE(physics_engine, m, py::mod_gil_not_used())
     py::class_<DragForce, ForceGenerator, std::shared_ptr<DragForce>>(m, "DragForce")
         .def(py::init<double>())
         .def("apply", &DragForce::apply);
+
+    py::class_<SpringForce, ForceGenerator, std::shared_ptr<SpringForce>>(m, "SpringForce")
+        .def(py::init<int, int, double, double, double>(), py::arg("firstBody"), py::arg("secondBody"), py::arg("stiffness"), py::arg("restLength"), py::arg("damping") = 0)
+        .def("apply", &SpringForce::apply);
 
     py::enum_<IntegratorType>(m, "IntegratorType")
         .value("Explicit", IntegratorType::Explicit)
