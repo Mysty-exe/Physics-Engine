@@ -11,10 +11,19 @@ SpringForce::SpringForce(int firstBody, int secondBody, double stiffness, double
 
 void SpringForce::apply(std::vector<Body> &bodies)
 {
-    Vector3 force;
-    double distance = bodies[firstBody].getDistance(bodies[secondBody]);
-    double forceMag = -stiffness * (distance - restLength);
+    Body &b1 = bodies[firstBody];
+    Body &b2 = bodies[secondBody];
 
-    bodies[firstBody].applyForce((bodies[secondBody].getPosition() - bodies[firstBody].getPosition()).normalized() * forceMag);
-    bodies[secondBody].applyForce((bodies[firstBody].getPosition() - bodies[secondBody].getPosition()).normalized() * forceMag);
+    Vector3 dir = (b1.getPosition() - b2.getPosition()).normalized();
+    double distance = b1.getDistance(b2);
+
+    double springForce = -stiffness * (distance - restLength);
+
+    double relativeVelocity = (b1.getVelocity() - b2.getVelocity()).dot(dir);
+    double dampingForce = -damping * relativeVelocity;
+
+    Vector3 force = dir * (springForce + dampingForce);
+
+    b1.applyForce(force);
+    b2.applyForce(force * -1);
 }

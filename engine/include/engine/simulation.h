@@ -3,6 +3,7 @@
 #include <engine/force_generator.h>
 #include <engine/force_generators/gravity_force.h>
 #include <engine/force_generators/drag_force.h>
+#include <engine/force_generators/spring_force.h>
 #include <engine/integrators/explicit_euler.h>
 #include <engine/integrators/symplectic_euler.h>
 #include <engine/integrators/velocity_verlet.h>

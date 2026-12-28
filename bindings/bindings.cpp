@@ -50,7 +50,7 @@ PYBIND11_MODULE(physics_engine, m, py::mod_gil_not_used())
             oss << v;
             return oss.str(); });
 
-    m.def("is_close", &is_close, py::arg("lhs"), py::arg("rhs"), py::arg("epsilon") = 1e-9);
+    m.def("is_close", py::overload_cast<const Vector3 &, const Vector3 &, double>(&is_close), py::arg("lhs"), py::arg("rhs"), py::arg("epsilon") = 1e-9);
 
     py::class_<Body>(m, "Body")
         .def(py::init<>())

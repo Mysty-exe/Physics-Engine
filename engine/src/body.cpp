@@ -14,14 +14,14 @@ Body::Body(double mass)
 
 Body::Body(Vector3 position, double mass)
 {
-    this->position = position;
+    transform.position = position;
     this->mass = mass;
     updateInverseMass();
 }
 
 Body::Body(Vector3 position, Vector3 velocity, double mass)
 {
-    this->position = position;
+    transform.position = position;
     this->velocity = velocity;
     this->mass = mass;
     updateInverseMass();
@@ -37,12 +37,17 @@ void Body::updateInverseMass()
 
 Vector3 Body::getPosition() const
 {
-    return position;
+    return transform.position;
 }
 
 Vector3 Body::getVelocity() const
 {
     return velocity;
+}
+
+Vector3 Body::getAngularVelocity() const
+{
+    return angularVelocity;
 }
 
 double Body::getMass() const
@@ -58,6 +63,11 @@ double Body::getInverseMass() const
 Vector3 Body::getForceAccumulation() const
 {
     return forceAccumulation;
+}
+
+Vector3 Body::getTorqueAccumulation() const
+{
+    return torqueAccumulation;
 }
 
 Vector3 Body::getPreviousAcceleration() const
@@ -77,12 +87,12 @@ double Body::getDistance(const Body &b) const
 
 void Body::setPosition(const Vector3 &pos)
 {
-    position = pos;
+    transform.position = pos;
 }
 
 void Body::addPosition(const Vector3 &pos)
 {
-    position += pos;
+    transform.position += pos;
 }
 
 void Body::setVelocity(const Vector3 &vel)
@@ -90,9 +100,19 @@ void Body::setVelocity(const Vector3 &vel)
     velocity = vel;
 }
 
+void Body::setAngularVelocity(const Vector3 &angVel)
+{
+    angularVelocity = angVel;
+}
+
 void Body::addVelocity(const Vector3 &vel)
 {
     velocity += vel;
+}
+
+void Body::addAngularVelocity(const Vector3 &angVel)
+{
+    angularVelocity += angVel;
 }
 
 void Body::setMass(double mass)
@@ -111,7 +131,19 @@ void Body::applyForce(const Vector3 &force)
     forceAccumulation += force;
 }
 
+void Body::applyTorque(const Vector3 &torque)
+{
+    torqueAccumulation += torque;
+}
+
 void Body::clearForces()
 {
     forceAccumulation = Vector3();
+}
+
+Matrix3 Body::getInertiaMatrix() const
+{
+    Matrix3 localInertia = Matrix3(Vector3(inertiaLocal.getX(), 0, 0), Vector3(0, inertiaLocal.getY(), 0), Vector3(0, 0, inertiaLocal.getZ()));
+    Matrix3 orientationMat = transform.orientation.toMatrix();
+    return orientationMat * localInertia * orientationMat.transpose();
 }
